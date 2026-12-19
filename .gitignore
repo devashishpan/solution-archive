@@ -3,3 +3,5 @@
 .env
 /codeforces/.env
 /*/.env
+secrets.json
+/*/secrets.json
