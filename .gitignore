@@ -1,2 +1,5 @@
 /codeforces/secret
 /codeforces/temp/*
+.env
+/codeforces/.env
+/*/.env
