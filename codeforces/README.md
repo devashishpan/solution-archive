@@ -1,1 +1,1 @@
-# Index for codeforces
+# Index for Codeforces
