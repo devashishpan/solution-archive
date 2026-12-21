@@ -35,22 +35,49 @@ Output ->
 BC23
 R23C55
 """
-def sp(c):
-	return ((ord(c[0]) - 64) * 26) + (ord(c[1]) - 64)
+import sys
 
-def ps(c):
-	t = c % 26
-	r = (c-t) // 26
-	return f"{chr(r + 64)}{chr(t + 64)}"
+_ord_A = ord("A") - 1
+_alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+_col_to_num: dict[str,int] = {}
+_num_to_col: dict[int,str] = {}
 
-n = int(input())
+def solve():
+	t = sys.stdin.read().split()
+	if not t:
+		return
 
-for _ in range(n):
-	c = input()
-	if c[0] == 'R' and c[3] == 'C':
-		r, c = int(c[1:3]), int(c[4:])
-		print(f"{ps(c)}{r}")
-	else:
-		r = int(c[2:])
-		c = sp(c[:2])
-		print(f"R{r}C{c}")
+	out = []
+	append = out.append
+	for s in t[1:]:
+		if s[0] == 'R' and s[1].isdigit():
+			c_pos = s.find('C',2)
+			if c_pos != -1:
+				row = s[1:c_pos]
+				col = int(s[c_pos +1 :])
+				col_str = _num_to_col.get(col)
+				if col_str is None:
+					n = col
+					chars = []
+					while n:
+						n, rem = divmod(n-1, 26)
+						chars.append(_alpha[rem])
+					col_str = "".join(reversed(chars))
+					_num_to_col[col] = col_str
+				append(f"{col_str}{row}")
+				continue
+		i = 1
+		while s[i] >= "A":
+			i+=1
+		col_str = s[:i]
+		col = _col_to_num.get(col_str)
+		if col is None:
+			col = 0
+			for ch in col_str:
+				col = col * 26 + (ord(ch) - _ord_A)
+			_col_to_num[col_str] = col
+		append(f"R{s[i:]}C{col}")
+	sys.stdout.write("\n".join(out) + "\n")
+
+if "__main__" == __name__:
+	solve()
